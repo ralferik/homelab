@@ -294,6 +294,40 @@ unbind, otherwise the request times out.
   Zigbee2MQTT UI with a few seconds between off and on. My first test sent
   both within a second, so the lamps changed and changed back.
 
+## Light automations
+
+The lights follow daylight and presence without extra sensors. Presence comes
+from the iPhone through the Companion app: `person.ralf` is linked to
+`device_tracker.ralf_eriks_iphone`, and `zone.home` holds the number of people
+at home. The automations only check `zone.home`, so adding another person with
+a phone tracker makes them work as "anyone home" without code changes.
+
+| Automation | File | Logic |
+|------------|------|-------|
+| Elutuba hämaruses | `valgus-hamarus.yaml` | Sun elevation below 3 degrees, or someone arrives while it is dark: living room on, if someone is home and night mode is off. Elevation rises above 3 degrees: living room off. |
+| Kõik lahkusid | `valgus-lahkumine.yaml` | Nobody home for 10 minutes: all lights off, night mode reset. |
+| Öörežiim | `valgus-oorezim.yaml` | Sleep focus on: night mode on, all lights off after one minute. Sleep focus off or 11:00: night mode off. 02:00 is a fallback for nights the phone does not report. |
+
+Sun elevation is used instead of a sunset offset. At this latitude dusk is
+short in summer and very long in winter, and in December the sun only reaches
+about 7 degrees, so a fixed offset would be wrong for half the year.
+
+Night mode is the helper `input_boolean.oorezim`, created in the UI (Settings >
+Devices & services > Helpers > Toggle). It stops the dusk automation from
+turning the lights back on after bedtime.
+
+Bedtime has no sensor. An iOS Shortcuts personal automation (Focus > Sleep >
+When turning on, run immediately) uses the Home Assistant app action "Fire
+Event" with event `oorezim` and data `{"state": "on"}`. A second automation for
+"When turning off" sends `{"state": "off"}`. Phone charging was considered
+instead, but the phone also charges in the evening on the couch.
+
+The arrival trigger depends on iOS reporting the zone change, which can lag
+by a minute or two. Room-level presence (leaving a room) is not covered. If
+that turns out to matter, the next step is a Zigbee mmWave sensor in the living
+room, which also detects people sitting still, and cheap PIR sensors for the
+hallway.
+
 ## Still to do
 
 - Trust the CA on the phone and switch the HA app to `https://ha.home.arpa`

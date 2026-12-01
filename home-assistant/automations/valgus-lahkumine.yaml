@@ -1,0 +1,18 @@
+# Everyone has left: all lights off. zone.home counts people at home, so a
+# second person only needs a person entity with a phone tracker. See docs/04.
+alias: Kõik lahkusid
+description: All lights off when nobody has been home for 10 minutes
+mode: single
+triggers:
+  - trigger: numeric_state
+    entity_id: zone.home
+    below: 1
+    for: "00:10:00"
+actions:
+  - action: light.turn_off
+    target:
+      entity_id:
+        - light.elutoa_lambid
+        - light.magamistuba_lagi
+  - action: input_boolean.turn_off
+    target: {entity_id: input_boolean.oorezim}
