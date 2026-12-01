@@ -1,42 +1,61 @@
-# Bedtime without sensors. An iOS Shortcuts automation fires the event
-# `oorezim` (data: {state: "on"|"off"}) when Sleep focus starts or ends.
-# A 02:00 fallback covers nights when the phone does not report. See docs/04.
+# Bedtime without sensors. Night mode turns on between 22:00 and 04:00 when
+# the iPhone starts charging (iOS Shortcuts fires the event `oorezim` with
+# data {state: "on"|"off"} on charger connect/disconnect) or when the bedroom
+# remote sends "off". 02:00 is a fallback. See docs/04.
 alias: Öörežiim
-description: Sleep focus on -> lights off and dusk automation paused; off in the morning
+description: Bedtime -> all lights off and dusk automation paused; off in the morning
 mode: restart
 triggers:
   - trigger: event
     event_type: oorezim
     event_data: {state: "on"}
     id: sleep
+  - trigger: mqtt
+    topic: zigbee2mqtt/Magamistoa pult
+    payload: "off"
+    value_template: "{{ value_json.action | default('') }}"
+    id: sleep
+  - trigger: time
+    at: "02:00:00"
+    id: fallback
   - trigger: event
     event_type: oorezim
     event_data: {state: "off"}
     id: wake
-  - trigger: time
-    at: "02:00:00"
-    id: fallback
   - trigger: time
     at: "11:00:00"
     id: wake
 actions:
   - choose:
       - conditions:
-          - condition: trigger
-            id: [sleep, fallback]
+          - condition: or
+            conditions:
+              - condition: trigger
+                id: fallback
+              - condition: and
+                conditions:
+                  - condition: trigger
+                    id: sleep
+                  - condition: time
+                    after: "22:00:00"
+                    before: "04:00:00"
+                  - condition: numeric_state
+                    entity_id: zone.home
+                    above: 0
         sequence:
           - action: input_boolean.turn_on
             target: {entity_id: input_boolean.oorezim}
           - delay: "00:01:00"
           - action: light.turn_off
             target:
-              entity_id:
-                - light.elutoa_lambid
-                - light.magamistuba_lagi
+              entity_id: all
             data: {transition: 10}
       - conditions:
           - condition: trigger
             id: wake
+          - condition: time
+            after: "05:00:00"
+            before: "22:00:00"
         sequence:
           - action: input_boolean.turn_off
             target: {entity_id: input_boolean.oorezim}

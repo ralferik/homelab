@@ -1,0 +1,13 @@
+# Home screen shortcut on ralf's iPhone. Toggles only while ralf is at home,
+# so a tap at the office over Tailscale does nothing. See docs/04.
+alias: Elutoa lambid
+mode: single
+sequence:
+  - if:
+      - condition: state
+        entity_id: person.ralf
+        state: home
+    then:
+      - action: light.toggle
+        target:
+          entity_id: light.elutoa_lambid

@@ -1,0 +1,26 @@
+# Home screen shortcut on ralf's iPhone. Only while ralf is at home, so a tap
+# at the office over Tailscale does nothing. If any bedroom light is on, all
+# go off; if all are off, all go on. See docs/04.
+alias: Magamistoa lambid
+mode: single
+variables:
+  room_lights:
+    - light.magamistuba_lagi
+    - light.0x00b0e8e8ff4865bb  # Seeneke
+sequence:
+  - if:
+      - condition: state
+        entity_id: person.ralf
+        state: home
+    then:
+      - if:
+          - condition: template
+            value_template: "{{ room_lights | select('is_state', 'on') | list | count > 0 }}"
+        then:
+          - action: light.turn_off
+            target:
+              entity_id: "{{ room_lights }}"
+        else:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ room_lights }}"

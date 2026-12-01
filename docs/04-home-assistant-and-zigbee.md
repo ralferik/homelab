@@ -306,7 +306,7 @@ a phone tracker makes them work as "anyone home" without code changes.
 |------------|------|-------|
 | Elutuba hämaruses | `valgus-hamarus.yaml` | Sun elevation below 3 degrees, or someone arrives while it is dark: living room on, if someone is home and night mode is off. Elevation rises above 3 degrees: living room off. |
 | Kõik lahkusid | `valgus-lahkumine.yaml` | Nobody home for 10 minutes: all lights off, night mode reset. |
-| Öörežiim | `valgus-oorezim.yaml` | Sleep focus on: night mode on, all lights off after one minute. Sleep focus off or 11:00: night mode off. 02:00 is a fallback for nights the phone does not report. |
+| Öörežiim | `valgus-oorezim.yaml` | Between 22:00 and 04:00, the phone starts charging or the bedroom remote sends off: night mode on, all lights off after one minute. 02:00 is a fallback. Charger disconnected after 05:00, or 11:00: night mode off. |
 
 Sun elevation is used instead of a sunset offset. At this latitude dusk is
 short in summer and very long in winter, and in December the sun only reaches
@@ -316,11 +316,21 @@ Night mode is the helper `input_boolean.oorezim`, created in the UI (Settings >
 Devices & services > Helpers > Toggle). It stops the dusk automation from
 turning the lights back on after bedtime.
 
-Bedtime has no sensor. An iOS Shortcuts personal automation (Focus > Sleep >
-When turning on, run immediately) uses the Home Assistant app action "Fire
-Event" with event `oorezim` and data `{"state": "on"}`. A second automation for
-"When turning off" sends `{"state": "off"}`. Phone charging was considered
-instead, but the phone also charges in the evening on the couch.
+Bedtime has no sensor and no fixed time, because it varies from 22:30 to
+after midnight. Two signals are used instead. An iOS Shortcuts personal
+automation (Charger > Is Connected, run immediately) uses the Home Assistant
+app action "Fire Event" with event `oorezim` and data `{"state": "on"}`, and a
+second one for Is Disconnected sends `{"state": "off"}`. The bedroom remote's
+off button also counts. Home Assistant applies the time window, so the
+shortcuts need no conditions. Sleep focus was considered first, but it is not
+turned on reliably.
+
+The home screen shortcuts on the phone call the scripts in
+`home-assistant/scripts/` through the Home Assistant app action "Perform
+Action" (`script.elutoa_lambid`, `script.magamistoa_lambid`). Apple Home actions failed on
+mobile data, because remote Apple Home needs a home hub. The HA app reaches
+Home Assistant over Tailscale, and each script first checks that
+`person.ralf` is home, so a tap from the office does nothing.
 
 The arrival trigger depends on iOS reporting the zone change, which can lag
 by a minute or two. Room-level presence (leaving a room) is not covered. If
