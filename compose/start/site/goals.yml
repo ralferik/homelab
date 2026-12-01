@@ -1,0 +1,119 @@
+# Goals board on the start page.
+#
+# status: doing | next | later | done
+# steps:  optional checklist; "[x]" marks a finished step.
+# done:   date when finished (YYYY-MM-DD), shown in the Done column.
+# Order inside a column is the order in this file.
+
+goals:
+  - title: Brauseri avaleht
+    area: homelab
+    status: doing
+    note: Lingid ja see tahvel ühes kohas, start.home.arpa.
+    steps:
+      - "[x] Leht ja andmefailid"
+      - "[ ] Sertifikaati start.home.arpa"
+      - "[ ] Brauseri avaleheks"
+
+  - title: Elektrihinna eksporter
+    area: homelab
+    status: doing
+    note: Elering API -> Prometheus, Grafana ja Home Assistant.
+    steps:
+      - "[x] Esimene versioon WSL-is"
+      - "[ ] Testid ja commit"
+      - "[ ] Grafana paneel"
+      - "[ ] HA andur odavate tundide jaoks"
+
+  - title: Taldrik
+    area: projekt
+    status: later
+    note: Oma toiduplaneerija Mealie peal. Seisab, vaja rohkem retsepte ja mugavamat kasutust.
+
+  - title: NAS
+    area: homelab
+    status: next
+    note: 2.5" SATA SSD sisse, kaust igale kasutajale. Varukoopia USB kettale.
+    steps:
+      - "[ ] SSD ja HP Mini SATA kaabel"
+      - "[ ] Jagamine (Samba)"
+      - "[ ] Varundus"
+
+  - title: Varukoopia teise kohta
+    area: homelab
+    status: next
+    note: USB ketas on samas toas. Üks koopia peab olema mujal.
+
+  - title: Immich ja Nextcloud
+    area: homelab
+    status: later
+    note: iCloudi ja Drive'i asemel. Alles pärast NAS-i.
+
+  - title: Vaultwarden
+    area: homelab
+    status: later
+    note: Paroolid alles siis, kui varukoopiad on kindlad.
+
+  - title: Eelarve
+    area: isiklik
+    status: later
+    note: Panga CSV -> Actual Budget või Firefly III.
+
+  - title: Konteinerite versioonid lukku
+    area: homelab
+    status: later
+    note: Pin + Renovate, et uuendused tuleksid PR-idena.
+
+  - title: Teenuste kättesaadavuse alarm
+    area: homelab
+    status: later
+    note: Grafana teavitus Telegrami, kui mõni teenus ei vasta.
+
+  - title: Tulede automaatika
+    area: kodu
+    status: done
+    done: 2026-12-01
+    note: Hämarus, lahkumine ja öörežiim.
+
+  - title: Mealie ja SparkyFitness
+    area: homelab
+    status: done
+    done: 2026-11-15
+
+  - title: ConvertX ja MeTube
+    area: homelab
+    status: done
+    done: 2026-11-02
+
+  - title: Varukoopiad USB NVMe-le
+    area: homelab
+    status: done
+    done: 2026-10-26
+    note: Igaöine vzdump, taastamine testitud.
+
+  - title: CI GitHub Actionsis
+    area: homelab
+    status: done
+    done: 2026-10-23
+
+  - title: Kaugligipääs Tailscale'iga
+    area: homelab
+    status: done
+    done: 2026-10-19
+
+  - title: Monitooring
+    area: homelab
+    status: done
+    done: 2026-10-10
+    note: Prometheus, Grafana, SSH sisselogimiste raport.
+
+  - title: DNS ja HTTPS
+    area: homelab
+    status: done
+    done: 2026-10-05
+    note: AdGuard, Traefik, oma CA.
+
+  - title: Proxmoxi server
+    area: homelab
+    status: done
+    done: 2026-10-03
