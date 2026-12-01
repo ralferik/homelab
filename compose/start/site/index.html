@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div>
+        <p class="greeting" id="greeting"></p>
+        <h1 id="date"></h1>
+      </div>
+      <time class="clock" id="clock"></time>
+    </header>
+
+    <form class="search" id="search" autocomplete="off">
+      <label for="q" class="visually-hidden">Otsi linki või veebist</label>
+      <input id="q" name="q" type="search" placeholder="Otsi linki või veebist" spellcheck="false">
+      <kbd class="search-hint">/</kbd>
+    </form>
+
+    <section class="links" id="links" aria-label="Lingid"></section>
+
+    <section class="goals" aria-labelledby="goals-title">
+      <div class="section-head">
+        <h2 id="goals-title">Eesmärgid</h2>
+        <p class="summary" id="goals-summary"></p>
+      </div>
+      <div class="board" id="board"></div>
+      <div class="done" id="done"></div>
+    </section>
+
+    <p class="error" id="error" hidden></p>
+  </main>
+
+  <script src="vendor/js-yaml.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

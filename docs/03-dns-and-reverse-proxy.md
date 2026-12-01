@@ -88,7 +88,8 @@ cd ~/homelab-secrets/tls
 mkcert -cert-file home.arpa.crt -key-file home.arpa.key \
   traefik.home.arpa adguard.home.arpa grafana.home.arpa prometheus.home.arpa ha.home.arpa \
   convert.home.arpa metube.home.arpa \
-  mealie.home.arpa fitness.home.arpa
+  mealie.home.arpa fitness.home.arpa \
+  start.home.arpa
 ```
 
 The certificate lists each name instead of using `*.home.arpa`. A new service
