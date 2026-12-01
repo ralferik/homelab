@@ -94,8 +94,8 @@ mkcert -cert-file home.arpa.crt -key-file home.arpa.key \
 
 The certificate lists each name instead of using `*.home.arpa`. A new service
 means adding its name and running `mkcert` again, then restarting Traefik.
-The current certificate was issued on 15 November 2026 and expires on
-15 February 2029.
+The current certificate was issued on 1 December 2026 and expires on
+1 March 2029.
 
 `stacks.yml` copies the certificate and key to `/opt/stacks/traefik/certs`
 (directory `0700`, key `0600`). The copy task has `diff: false` so that
