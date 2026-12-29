@@ -338,7 +338,27 @@ that turns out to matter, the next step is a Zigbee mmWave sensor in the living
 room, which also detects people sitting still, and cheap PIR sensors for the
 hallway.
 
+## Update notifications
+
+Home Assistant shows pending updates in the UI but does not send anything to
+the phone, and a security fix once waited about three weeks before I saw it.
+The automation `uuendused-teavitus.yaml` checks at 18:00 and sends a
+notification through the Companion app on the day an update shows up, then
+every Sunday until it is installed or skipped. Tapping it opens the updates
+page.
+
+It covers Core, OS and apps such as Mosquitto and Zigbee2MQTT. The list comes
+from the `hassio` integration, so a newly installed app is included
+automatically. The Supervisor updates itself and is left out, and so is bulb
+firmware, which Zigbee2MQTT handles.
+
+The built-in "Update became available" trigger was not used. It fires once and
+skips an entity that comes back from `unavailable`, so a missed notification
+would never be repeated.
+
+Updates are not installed automatically. I take a Proxmox backup before an OS
+update and check the remotes after it.
+
 ## Still to do
 
 - Trust the CA on the phone and switch the HA app to `https://ha.home.arpa`
-- Update Home Assistant Core

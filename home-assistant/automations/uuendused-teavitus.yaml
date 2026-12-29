@@ -1,0 +1,43 @@
+# Phone notification about pending Home Assistant updates: Core, OS and apps.
+# Sent at 18:00 on the day an update shows up, then every Sunday until it is
+# installed or skipped. Entities come from the hassio integration, so newly
+# installed apps are covered without changes here. See docs/04.
+alias: Uuenduste teavitus
+description: Phone notification about pending Core, OS and app updates
+mode: single
+triggers:
+  - trigger: time
+    at: "18:00:00"
+variables:
+  # Anything that updates itself (Supervisor) is left out.
+  pending: >-
+    {{ expand(integration_entities('hassio')
+              | select('match', 'update\.')
+              | list)
+       | selectattr('state', 'eq', 'on')
+       | rejectattr('attributes.auto_update', 'eq', true)
+       | map(attribute='entity_id')
+       | list }}
+  is_new: >-
+    {{ expand(pending)
+       | selectattr('last_changed', 'gt', now() - timedelta(days=1))
+       | list | count > 0 }}
+conditions:
+  - condition: template
+    value_template: "{{ pending | count > 0 and (is_new or now().isoweekday() == 7) }}"
+actions:
+  - action: notify.mobile_app_ralf_eriks_iphone
+    data:
+      title: Home Assistanti uuendused
+      # The fallback text only shows when the automation is run by hand.
+      message: >-
+        {% for e in pending -%}
+        {{ state_attr(e, 'title') or state_attr(e, 'friendly_name') }}:
+        {{- ' ' }}{{ state_attr(e, 'installed_version') }} → {{ state_attr(e, 'latest_version') }}
+        {%- if not loop.last %}{{ '\n' }}{% endif %}
+        {%- else -%}
+        Ootel uuendusi ei ole.
+        {%- endfor %}
+      data:
+        tag: ha-updates
+        url: /config/updates
