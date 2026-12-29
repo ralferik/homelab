@@ -6,18 +6,14 @@
 # Order inside a column is the order in this file.
 
 goals:
-  - title: Brauseri avaleht
+  - title: Teenuste kättesaadavuse alarm
     area: homelab
     status: doing
-    note: Lingid ja see tahvel ühes kohas, start.home.arpa.
-    steps:
-      - "[x] Leht ja andmefailid"
-      - "[ ] Sertifikaati start.home.arpa"
-      - "[ ] Brauseri avaleheks"
+    note: Grafana teavitus Telegrami, kui mõni teenus ei vasta.
 
   - title: Elektrihinna eksporter
     area: homelab
-    status: doing
+    status: next
     note: Elering API -> Prometheus, Grafana ja Home Assistant.
     steps:
       - "[x] Esimene versioon WSL-is"
@@ -25,24 +21,24 @@ goals:
       - "[ ] Grafana paneel"
       - "[ ] HA andur odavate tundide jaoks"
 
+  - title: Varukoopia teise kohta
+    area: homelab
+    status: next
+    note: USB ketas on samas toas. Üks koopia peab olema mujal.
+
   - title: Taldrik
     area: projekt
     status: later
-    note: Oma toiduplaneerija Mealie peal. Seisab, vaja rohkem retsepte ja mugavamat kasutust.
+    note: Oma toiduplaneerija Mealie peal. Versioon 2 on serveris, retsepte umbes 550.
 
   - title: NAS
     area: homelab
-    status: next
+    status: later
     note: 2.5" SATA SSD sisse, kaust igale kasutajale. Varukoopia USB kettale.
     steps:
       - "[ ] SSD ja HP Mini SATA kaabel"
       - "[ ] Jagamine (Samba)"
       - "[ ] Varundus"
-
-  - title: Varukoopia teise kohta
-    area: homelab
-    status: next
-    note: USB ketas on samas toas. Üks koopia peab olema mujal.
 
   - title: Immich ja Nextcloud
     area: homelab
@@ -64,10 +60,17 @@ goals:
     status: later
     note: Pin + Renovate, et uuendused tuleksid PR-idena.
 
-  - title: Teenuste kättesaadavuse alarm
+  - title: Home Assistanti uuendused ja teavitus
+    area: kodu
+    status: done
+    done: 2026-12-29
+    note: Teade telefoni, kui uuendus ootab.
+
+  - title: Brauseri avaleht
     area: homelab
-    status: later
-    note: Grafana teavitus Telegrami, kui mõni teenus ei vasta.
+    status: done
+    done: 2026-12-01
+    note: Lingid ja see tahvel ühes kohas, start.home.arpa.
 
   - title: Tulede automaatika
     area: kodu
