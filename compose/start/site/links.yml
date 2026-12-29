@@ -39,6 +39,11 @@ groups:
         note: retseptid
         check: true
         key: m
+      - name: Taldrik
+        url: https://taldrik.home.arpa
+        note: toiduplaan
+        check: true
+        key: t
       - name: SparkyFitness
         url: https://fitness.home.arpa
         note: toidupäevik
