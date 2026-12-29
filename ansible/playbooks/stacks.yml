@@ -12,6 +12,7 @@
       - metube
       - mealie
       - sparkyfitness
+      - start
   tasks:
     - name: Create stacks directory
       ansible.builtin.file:

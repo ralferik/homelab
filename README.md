@@ -28,6 +28,7 @@ flowchart LR
                 metube["MeTube"]
                 mealie["Mealie"]
                 sparky["SparkyFitness"]
+                start["Start page"]
             end
             subgraph haos["Home Assistant OS, 192.168.1.30"]
                 z2m["Zigbee2MQTT"]
@@ -47,6 +48,7 @@ flowchart LR
     traefik --> metube
     traefik --> mealie
     traefik --> sparky
+    traefik --> start
     grafana -. "queries" .- prom
     ws -- "DNS :53" --> adguard
     router --- pve
@@ -89,6 +91,7 @@ flowchart LR
 | Media downloader | MeTube (yt-dlp, ffmpeg) | done |
 | Recipes and meal plans | Mealie | done |
 | Food and fitness tracking | SparkyFitness | done |
+| Start page | Static page on nginx, links and goals from YAML | done |
 
 ## Layout
 
@@ -113,6 +116,7 @@ tools/     small scripts I wrote, with tests
 8. [Backups](docs/08-backups.md)
 9. [File converter and downloader](docs/09-file-converter.md)
 10. [Recipes, meal plans and food tracking](docs/10-food-and-fitness.md)
+11. [Start page](docs/11-start-page.md)
 
 ## Decisions
 
@@ -186,6 +190,10 @@ is large, so the container has a memory limit and deletes files after a day.
 meal plans and shopping lists, and SparkyFitness handles the food diary. They
 run on docker01 next to the other stacks, so they share its proxy,
 certificate and backups instead of needing a new container.
+
+**My own start page instead of Homepage or Glance.** I wanted a goals board
+next to the links, which neither has. The page is three static files and two
+YAML files served by nginx, so there is no backend to update or secure.
 
 ## Security
 

@@ -1,0 +1,80 @@
+# Links on the start page. Edit, commit, deploy with stacks.yml.
+#
+# check: true  -> the page pings the address and shows a green or red dot.
+#                 Only for services on the LAN with a trusted certificate.
+# key: x       -> keyboard shortcut. Press the key while the search box is empty.
+
+search: https://www.google.com/search?q=
+
+groups:
+  - name: Homelab
+    links:
+      - name: Proxmox
+        url: https://pve.home.arpa:8006
+        check: true
+        key: p
+      - name: Home Assistant
+        url: https://ha.home.arpa
+        check: true
+        key: h
+      - name: Grafana
+        url: https://grafana.home.arpa/d/homelab
+        check: true
+        key: g
+      - name: AdGuard Home
+        url: https://adguard.home.arpa
+        check: true
+        key: a
+      - name: Traefik
+        url: https://traefik.home.arpa/dashboard/
+        check: true
+      - name: Prometheus
+        url: https://prometheus.home.arpa
+        check: true
+
+  - name: Rakendused
+    links:
+      - name: Mealie
+        url: https://mealie.home.arpa
+        note: retseptid
+        check: true
+        key: m
+      - name: SparkyFitness
+        url: https://fitness.home.arpa
+        note: toidupäevik
+        check: true
+        key: f
+      - name: ConvertX
+        url: https://convert.home.arpa
+        note: failide teisendus
+        check: true
+        key: c
+      - name: MeTube
+        url: https://metube.home.arpa
+        note: yt-dlp
+        check: true
+        key: y
+
+  - name: Arendus
+    links:
+      - name: homelab repo
+        url: https://github.com/ralferik/homelab
+      - name: Pull requestid
+        url: https://github.com/ralferik/homelab/pulls
+      - name: CI
+        url: https://github.com/ralferik/homelab/actions
+      - name: Tailscale
+        url: https://login.tailscale.com/admin/machines
+      - name: Claude
+        url: https://claude.ai
+
+  - name: Igapäev
+    links:
+      - name: Gmail
+        url: https://mail.google.com
+      - name: Kalender
+        url: https://calendar.google.com
+      - name: Elektri börsihind
+        url: https://dashboard.elering.ee/et/nps/price-chart
+      - name: cv.ee
+        url: https://cv.ee
